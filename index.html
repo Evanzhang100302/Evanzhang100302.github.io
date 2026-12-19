@@ -131,6 +131,25 @@
   .key b { font-weight: 600; color: var(--ink); }
   .sub { color: var(--muted); }
 
+  /* Publications: thumbnail on the left, details on the right. */
+  .pubs { list-style: none; margin: 0; padding: 0; }
+  .pub + .pub { margin-top: 1.75rem; }
+  .thumb {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    max-width: 22rem;
+    aspect-ratio: 16 / 9;
+    margin-bottom: 0.75rem;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--rule) 45%, var(--paper));
+    overflow: hidden;
+  }
+  .thumb span { font-family: var(--sans); font-weight: 600; font-size: 1rem; color: var(--muted); }
+  .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #fff; }
+  .pub-venue { font-style: italic; font-size: 0.95rem; }
   .pub-title { font-weight: 600; }
   .pub-authors { font-size: 0.95rem; }
   .pub-authors b { font-weight: 600; }
@@ -143,6 +162,10 @@
   footer.row { margin-top: 4.5rem; }
 
   /* ---------- Wider screens ---------- */
+  @media (min-width: 40rem) {
+    .pub { display: grid; grid-template-columns: 14rem minmax(0, 1fr); column-gap: 1.5rem; align-items: start; }
+    .thumb { margin-bottom: 0; }
+  }
   @media (min-width: 34rem) {
     .keyed > li { display: grid; grid-template-columns: 8.4rem minmax(0, 1fr); column-gap: 1.25rem; }
     .key:empty { display: block; }
@@ -195,7 +218,7 @@
     <section class="row" aria-labelledby="news">
       <h2 id="news">News</h2>
       <ul class="keyed">
-        <li><span class="key">Dec 2026</span><p>MorseDistill accepted at ICLR 2027.</p></li>
+        <li><span class="key">Dec 2026</span><p>One paper accepted: MorseDistill at ICLR 2027.</p></li>
         <li><span class="key"></span><p>Presenting MCM-DM at NeurIPS 2026.</p></li>
         <li><span class="key">Nov 2026</span><p>Presenting UMS at ACM SIGSPATIAL 2026, as a poster and a lightning talk.</p></li>
         <li><span class="key">Sep 2026</span><p>Two papers accepted: MCM-DM at NeurIPS 2026 and UMS at ACM SIGSPATIAL 2026.</p></li>
@@ -205,52 +228,55 @@
 
     <section class="row" aria-labelledby="publications">
       <h2 id="publications">Publications</h2>
-      <ol class="keyed pubs">
-        <li>
-          <span class="key"><b>ICLR 2027</b></span>
+      <ol class="pubs">
+        <li class="pub">
+          <div class="thumb"><span>ICLR 2027</span><img src="images/morsedistill.png" alt="" loading="lazy" onerror="this.remove()"></div>
           <div>
             <p class="pub-title">MorseDistill: Spatio-Temporal Morse-Guided Distillation for Efficient Wildfire Forecasting</p>
             <p class="pub-authors"><b>Yuanheng Zhang</b>, Jennifer Rozenblit, Chenguang Yang, Yulia R. Gel, Yuzhou Chen</p>
+            <p class="pub-venue">ICLR 2027</p>
             <p class="pub-note">A Morse-guided knowledge distillation framework that compresses a Transformer-based diffusion teacher into a lightweight MLP student, using critical events from discrete Morse functions to focus supervision on the most essential spatial and temporal structure. Across 10 wildfire benchmarks it improves accuracy by up to 40.6% while cutting computational cost by up to 96.2%.</p>
-            <!-- TODO: add links when public
-            <p class="pub-links"><a href="#">Paper</a><a href="#">Code</a></p>
+            <!-- TODO: replace # with real links, then remove these comment markers
+            <p class="pub-links"><a href="#">[Paper]</a><a href="#">[Code]</a></p>
             -->
           </div>
         </li>
-        <li>
-          <span class="key"><b>NeurIPS 2026</b><br>Poster</span>
+        <li class="pub">
+          <div class="thumb"><span>NeurIPS 2026</span><img src="images/mcm-dm.png" alt="" loading="lazy" onerror="this.remove()"></div>
           <div>
             <p class="pub-title">MCM-DM: Towards Better Spatio-Temporal Event Representation Learning via Discrete Morse Theory</p>
             <p class="pub-authors"><b>Yuanheng Zhang</b>, Chenguang Yang, Jaidev Goel, Jennifer Rozenblit, Yulia R. Gel, Yuzhou Chen</p>
+            <p class="pub-venue">NeurIPS 2026 (Poster)</p>
             <p class="pub-note">A cross-modality diffusion framework for spatio-temporal point processes. It encodes satellite imagery with a vision&ndash;language model and uses discrete Morse theory to align event representations with the topology of the data, evaluated on eight real-world datasets.</p>
-            <!-- TODO: add links when public
-            <p class="pub-links"><a href="#">Paper</a><a href="#">Code</a><a href="#">Poster</a></p>
+            <!-- TODO: replace # with real links, then remove these comment markers
+            <p class="pub-links"><a href="#">[Paper]</a><a href="#">[Code]</a><a href="#">[Poster]</a></p>
             -->
           </div>
         </li>
-        <li>
-          <span class="key"><b>SIGSPATIAL 2026</b><br>Poster</span>
+        <li class="pub">
+          <div class="thumb"><span>SIGSPATIAL 2026</span><img src="images/ums.png" alt="" loading="lazy" onerror="this.remove()"></div>
           <div>
             <p class="pub-title">Uncertainty-aware Multi-modality Spatio-temporal Wildfire and Smoke Prediction</p>
             <p class="pub-authors"><b>Yuanheng Zhang</b>, Chenguang Yang, Nicholas LaHaye, Huikyo Lee, Yulia R. Gel, Yuzhou Chen</p>
+            <p class="pub-venue">ACM SIGSPATIAL 2026 (Poster)</p>
             <p class="pub-note">UMS predicts wildfire and smoke from multi-source satellite and airborne imagery (GOES-17/18, GK2A, MASTER, eMAS), pairing mutual k-NN graphs with a mixture-of-experts design for uncertainty estimates.</p>
-            <!-- TODO: add links when public
-            <p class="pub-links"><a href="#">Paper</a><a href="#">Code</a></p>
-            -->
+            <p class="pub-links"><a href="https://doi.org/10.1145/3841645.3843361">[Paper]</a><a href="https://github.com/Evanzhang100302/UMS">[Code]</a></p>
           </div>
         </li>
-        <li>
-          <span class="key">Under review</span>
+        <li class="pub">
+          <div class="thumb"><span>Under review</span><img src="images/dowker-dmd.png" alt="" loading="lazy" onerror="this.remove()"></div>
           <div>
             <p class="pub-title">Dowker-DMD: Topology-Guided Distribution Matching for Spatio-Temporal Event Forecasting</p>
             <p class="pub-authors"><b>Yuanheng Zhang</b>, Yuxin Liu, Xuhui Fan, Jennifer Rozenblit, Bin Li, Hang Qiu, Yunfei Hou, Yulia R. Gel, Yuzhou Chen</p>
+            <p class="pub-venue">Under review</p>
           </div>
         </li>
-        <li>
-          <span class="key"></span>
+        <li class="pub">
+          <div class="thumb"><span>Under review</span><img src="images/shiftdistill.png" alt="" loading="lazy" onerror="this.remove()"></div>
           <div>
             <p class="pub-title">ShiftDistill: Displacement-Guided Knowledge Transfer for Credit Card Fraud Prediction</p>
             <p class="pub-authors">Yuxin Liu, <b>Yuanheng Zhang</b>, Yulia R. Gel, Yuzhou Chen</p>
+            <p class="pub-venue">Under review</p>
           </div>
         </li>
       </ol>
