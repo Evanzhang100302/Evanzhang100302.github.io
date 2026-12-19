@@ -1,324 +1,298 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yuanheng Zhang</title>
-<meta name="description" content="Yuanheng Zhang is a Ph.D. student in Statistics at the University of California, Riverside, working on generative models for spatio-temporal event data.">
-<meta name="author" content="Yuanheng Zhang">
-<link rel="canonical" href="https://evanzhang100302.github.io/">
-<meta property="og:type" content="profile">
-<meta property="og:title" content="Yuanheng Zhang">
-<meta property="og:description" content="Ph.D. student in Statistics at UC Riverside, working on generative models for spatio-temporal event data.">
-<meta property="og:url" content="https://evanzhang100302.github.io/">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#FCFDFE" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0D1A31" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314213D'/%3E%3Ccircle cx='11' cy='12' r='3.4' fill='%23FFB81C'/%3E%3Ccircle cx='21.5' cy='10' r='2.3' fill='%23FFB81C'/%3E%3Ccircle cx='19' cy='21.5' r='2.9' fill='%23FFB81C'/%3E%3Ccircle cx='9.5' cy='22.5' r='1.7' fill='%23FFB81C'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,500&display=swap">
-<style>
-  /* ---------- Tokens ---------- */
-  :root {
-    --paper: #FCFDFE;
-    --ink: #14213D;
-    --muted: #56617A;
-    --rule: #DCE3EF;
-    --blue: #003DA5;      /* UCR Blue */
-    --gold: #FFB81C;      /* UCR Gold */
-    --serif: "STIX Two Text", "STIX Two", "Times New Roman", serif;
-    --sans: "Barlow Semi Condensed", "Arial Narrow", system-ui, sans-serif;
-  }
-  @media (prefers-color-scheme: dark) {
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yuanheng Zhang | UC Riverside</title>
+  <meta name="description" content="Yuanheng Zhang, Ph.D. student in Statistics at UC Riverside. Research in generative models for spatio-temporal event data, topology-aware learning, and wildfire forecasting.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Yuanheng Zhang | UC Riverside">
+  <meta property="og:description" content="Ph.D. student in Statistics at UC Riverside, working on generative models for spatio-temporal event data.">
+  <meta property="og:url" content="https://evanzhang100302.github.io/">
+  <link rel="canonical" href="https://evanzhang100302.github.io/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2319242e'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='15' font-weight='700' fill='white' text-anchor='middle'%3EYZ%3C/text%3E%3C/svg%3E">
+  <style>
+    /* Typography and publication styling. Layout and breakpoints follow below. */
     :root {
-      --paper: #0D1A31;
-      --ink: #E7ECF5;
-      --muted: #A6B1C6;
-      --rule: #22324F;
-      --blue: #93B5FF;
-      --gold: #FFC23D;
+      color-scheme: light;
+      --text: #19242e;
+      --muted: #4b5864;
+      --blue: #006fc9;
+      --line: #dfe5e8;
+      --paper: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
     }
-  }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--text); background: var(--paper); font-size: 1rem; line-height: 1.56; }
+    h1, h2, h3, p, figure { margin: 0; }
+    a { color: var(--blue); text-underline-offset: .17em; text-decoration-thickness: .07em; }
+    a:hover { color: var(--text); }
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+    .container { width: min(1180px, calc(100% - 64px)); margin-inline: auto; }
+    .skip-link { position: absolute; top: -80px; left: 18px; background: white; padding: 8px 12px; z-index: 10; }
+    .skip-link:focus { top: 10px; }
 
-  /* ---------- Base ---------- */
-  *, *::before, *::after { box-sizing: border-box; }
-  html { font-size: 112.5%; -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--serif);
-    line-height: 1.6;
-    font-variant-numeric: oldstyle-nums proportional-nums;
-    text-rendering: optimizeLegibility;
-  }
-  ::selection { background: color-mix(in srgb, var(--gold) 45%, transparent); }
-  p { margin: 0; }
-  a {
-    color: var(--blue);
-    text-decoration-line: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.18em;
-    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
-  }
-  a:hover { text-decoration-color: currentColor; }
-  a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 2px; }
+    /* Top navigation */
+    .site-header { border-bottom: 1px solid var(--line); }
+    .site-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 15px 0; }
+    .site-nav .brand { font-weight: 650; color: var(--text); text-decoration: none; }
+    .site-nav nav { display: flex; flex-wrap: wrap; gap: .3rem 1.25rem; font-size: .91rem; }
+    .site-nav nav a { text-decoration: none; }
+    .site-nav nav [aria-current="page"] { color: var(--text); font-weight: 650; text-decoration: underline; }
 
-  .page { max-width: 1100px; margin: 0 auto; padding: 0 1.25rem 3rem; }
+    /* Sections */
+    section { border-top: 1px solid var(--line); padding-top: 17px; margin-top: 3px; scroll-margin-top: 16px; }
+    .section-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .1rem .8rem; margin-bottom: 6px; }
+    h2 { font-size: 1.17rem; line-height: 1.35; font-weight: 650; letter-spacing: -.014em; }
+    .bio { margin-top: 12px; }
+    .bio strong { font-weight: 650; }
+    .intro { padding: 0 0 24px; }
+    .intro .research-heading { margin-top: 20px; }
 
-  /* Two-column rhythm: section names hang in a left gutter on wide screens. */
-  main { margin-top: 3.5rem; }
-  .row + .row { margin-top: 3.5rem; }
+    /* News */
+    .news-list { margin: 0; padding: 0 0 12px; list-style: none; }
+    .news-list li { display: grid; grid-template-columns: 105px 1fr; gap: 14px; padding: 7px 0; font-size: .94rem; }
+    .news-list time { color: var(--muted); font-size: .88rem; }
 
-  /* ---------- Hero ---------- */
-  .hero { padding-top: 3.5rem; }
-  .portrait {
-    display: block;
-    width: 6rem;
-    height: 6rem;
-    object-fit: cover;
-    border-radius: 50%;
-    margin-bottom: 1.5rem;
-    background: var(--rule);
-  }
-  h1 {
-    margin: 0;
-    font-family: var(--serif);
-    font-style: italic;
-    font-weight: 500;
-    font-size: clamp(2.4rem, 4.2vw + 1rem, 3.2rem);
-    line-height: 1.05;
-    letter-spacing: -0.012em;
-  }
-  .role { margin-top: 0.75rem; font-size: 1.1rem; line-height: 1.45; color: var(--muted); }
-  .links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; margin-top: 1.25rem; }
-  .links a {
-    font-family: var(--sans);
-    font-weight: 600;
-    font-size: 1.05rem;
-    letter-spacing: 0.01em;
-    text-decoration: none;
-  }
-  .links a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+    /* Publications */
+    .publication { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 0 22px; padding: 16px 0; align-items: start; }
+    .publication + .publication { border-top: 1px solid var(--line); }
+    .thumbnail { width: 100%; height: 106px; padding: 4px; display: grid; place-items: start center; }
+    .thumbnail img { width: 100%; height: 100%; min-height: 0; object-fit: contain; object-position: center top; }
+    .publication h3 { font-size: 1.04rem; line-height: 1.4; font-weight: 600; letter-spacing: -.007em; }
+    .publication h3 a { color: var(--text); text-decoration-color: transparent; }
+    .publication h3 a:hover { text-decoration-color: currentColor; }
+    .authors { color: var(--text); font-size: .9rem; line-height: 1.5; margin-top: 4px; }
+    .authors strong { font-weight: 650; }
+    .meta { color: var(--text); margin-top: 3px; font-size: .9rem; font-weight: 400; }
+    .summary { margin-top: 3px; color: var(--muted); font-size: .92rem; line-height: 1.5; }
+    .pub-links { display: flex; flex-wrap: wrap; gap: .45rem; align-items: baseline; margin-top: 5px; font-size: .88rem; }
+    .pub-links a { text-decoration: none; }
+    .pub-links a:hover { text-decoration: underline; }
 
-  /* ---------- Sections ---------- */
-  h2 {
-    margin: 0 0 1rem;
-    font-family: var(--serif);
-    font-style: italic;
-    font-weight: 400;
-    font-size: 1.35rem;
-    line-height: 1.3;
-  }
-  .prose p { max-width: 34em; }
-  .prose p + p { margin-top: 0.9rem; }
+    /* Education / teaching / honors */
+    .jobs { margin: 8px 0 0; padding: 0 0 14px; list-style: none; }
+    .jobs li { padding: 8px 0; display: grid; grid-template-columns: 205px minmax(0, 1fr); gap: 0 15px; }
+    .jobs h3 { font-size: 1rem; font-weight: 650; }
+    .jobs span { display: block; font-size: .875rem; color: var(--muted); }
+    .jobs p { font-size: .935rem; color: var(--muted); }
+    .awards { margin: 8px 0 20px; }
+    .awards p { margin: 8px 0; font-size: .94rem; }
+    .awards time { display: inline-block; width: 105px; color: var(--muted); font-size: .88rem; }
 
-  /* Keyed lists: a narrow column on the left holds when / where. */
-  .keyed { list-style: none; margin: 0; padding: 0; }
-  .keyed > li + li { margin-top: 0.85rem; }
-  .keyed.pubs > li + li { margin-top: 1.4rem; }
-  .key {
-    display: block;
-    font-family: var(--sans);
-    font-weight: 500;
-    font-size: 0.95rem;
-    line-height: 1.7;
-    color: var(--muted);
-    font-variant-numeric: lining-nums tabular-nums;
-  }
-  .key:empty { display: none; }
-  .key b { font-weight: 600; color: var(--ink); }
-  .sub { color: var(--muted); }
+    .foot { border-top: 1px solid var(--line); padding: 12px 0 28px; font-size: .85rem; color: var(--muted); }
 
-  /* Publications: thumbnail on the left, details on the right. */
-  .pubs { list-style: none; margin: 0; padding: 0; }
-  .pub + .pub { margin-top: 1.75rem; }
-  .thumb {
-    position: relative;
-    display: grid;
-    place-items: center;
-    width: 100%;
-    max-width: 22rem;
-    aspect-ratio: 16 / 9;
-    margin-bottom: 0.75rem;
-    border: 1px solid var(--rule);
-    border-radius: 6px;
-    background: color-mix(in srgb, var(--rule) 45%, var(--paper));
-    overflow: hidden;
-  }
-  .thumb span { font-family: var(--sans); font-weight: 600; font-size: 1rem; color: var(--muted); }
-  .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #fff; }
-  .pub-venue { font-style: italic; font-size: 0.95rem; }
-  .pub-title { font-weight: 600; }
-  .pub-authors { font-size: 0.95rem; }
-  .pub-authors b { font-weight: 600; }
-  .pub-note { margin-top: 0.3rem; font-size: 0.95rem; color: var(--muted); max-width: 38em; }
-  .pub-links { margin-top: 0.3rem; display: flex; gap: 1rem; }
-  .pub-links a { font-family: var(--sans); font-weight: 600; font-size: 0.95rem; text-decoration: none; }
-  .pub-links a:hover { text-decoration: underline; }
+    /* Desktop: identity sidebar beside the reading column. */
+    .site-layout { display: grid; grid-template-columns: 236px minmax(0, 1fr); align-items: start; gap: 72px; padding-top: 36px; }
+    .main-column { min-width: 0; }
+    .profile-sidebar { position: sticky; top: 32px; max-height: calc(100vh - 64px); overflow-y: auto; scrollbar-width: thin; padding: 0 4px 4px; }
+    .portrait { display: block; width: 206px; height: 219px; object-fit: cover; object-position: 50% 43%; border-radius: 5px; }
+    .profile-details { margin-top: 20px; }
+    .profile-name { font-size: 1.7rem; font-weight: 650; line-height: 1.25; letter-spacing: -.035em; }
+    .affiliation { margin-top: 9px; max-width: 220px; color: var(--muted); font-size: .92rem; line-height: 1.5; }
+    .university { margin-top: 3px; font-size: .94rem; }
+    .links { display: grid; grid-template-columns: max-content max-content; gap: 10px 17px; margin-top: 19px; font-size: .84rem; }
+    .links a { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; font-weight: 500; }
+    .links a:hover { text-decoration: underline; }
+    .links .email-link { grid-column: 1 / -1; padding-bottom: 3px; font-size: .9rem; }
+    .profile-icon { width: 16px; height: 16px; flex: 0 0 16px; }
+    .profile-icon--github { color: #171516; }
+    .profile-icon--scholar { color: #494e52; }
+    .profile-icon--linkedin { color: #007bb6; }
 
-  footer { color: var(--muted); font-family: var(--sans); font-size: 0.9rem; }
-  footer.row { margin-top: 4.5rem; }
-
-  /* ---------- Wider screens ---------- */
-  @media (min-width: 40rem) {
-    .pub { display: grid; grid-template-columns: 14rem minmax(0, 1fr); column-gap: 1.5rem; align-items: start; }
-    .thumb { margin-bottom: 0; }
-  }
-  @media (min-width: 34rem) {
-    .keyed > li { display: grid; grid-template-columns: 8.4rem minmax(0, 1fr); column-gap: 1.25rem; }
-    .key:empty { display: block; }
-  }
-  @media (min-width: 62rem) {
-    .row { display: grid; grid-template-columns: 10rem minmax(0, 1fr); column-gap: 2.75rem; }
-    main, .row + .row { margin-top: 4.25rem; }
-    .hero { padding-top: 5rem; align-items: center; }
-    .portrait { width: 100%; height: auto; aspect-ratio: 1; margin: 0; }
-    h2 { margin: 0; position: sticky; top: 1.75rem; align-self: start; padding-top: 0.05rem; }
-  }
-</style>
+    @media (min-width: 901px) and (max-width: 1100px) {
+      .site-layout { grid-template-columns: 224px minmax(0, 1fr); gap: 44px; }
+      .publication { grid-template-columns: 135px minmax(0, 1fr); gap: 18px; }
+      .thumbnail { height: 96px; }
+      .jobs li { grid-template-columns: 1fr; gap: 4px; }
+    }
+    @media (max-width: 900px) {
+      .site-layout { display: block; padding-top: 26px; }
+      .profile-sidebar { position: static; max-height: none; overflow: visible; display: grid; grid-template-columns: 172px minmax(0, 1fr); gap: 28px; align-items: center; padding: 0 0 28px; }
+      .profile-sidebar.no-photo { grid-template-columns: 1fr; }
+      .portrait { width: 172px; height: 183px; }
+      .profile-details { margin-top: 0; }
+      .affiliation { max-width: none; }
+      .links { margin-top: 14px; }
+      .intro { padding-top: 20px; border-top: 1px solid var(--line); }
+    }
+    @media (max-width: 750px) {
+      .container { width: calc(100% - 36px); }
+      .site-nav nav { gap: .3rem .75rem; }
+      .publication { grid-template-columns: 106px minmax(0, 1fr); gap: 0 12px; }
+      .thumbnail { height: 78px; }
+      .jobs li { grid-template-columns: 1fr; gap: 4px; }
+    }
+    @media (max-width: 570px) {
+      .site-nav .brand { display: none; }
+      .site-nav nav { gap: .3rem 1rem; }
+      .news-list li { grid-template-columns: 80px 1fr; gap: 8px; }
+      .profile-sidebar { grid-template-columns: 120px minmax(0, 1fr); gap: 16px 18px; }
+      .profile-details { display: contents; }
+      .portrait { width: 120px; height: 128px; }
+      .profile-name { font-size: 1.5rem; }
+      .affiliation { margin-top: 7px; font-size: .84rem; }
+      .university { font-size: .88rem; }
+      .links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 0; }
+      .links .email-link { flex-basis: 100%; padding-bottom: 0; }
+      .publication { grid-template-columns: 1fr; gap: 7px; }
+      .thumbnail { width: 140px; height: 88px; }
+      .thumbnail:empty { display: none; }
+      .awards time { display: block; width: auto; }
+    }
+  </style>
 </head>
 <body>
 <!--
-  Personal homepage of Yuanheng Zhang.
-  Edit the text directly in this file. Lines marked TODO need your input.
-  To add a photo, upload a square image named profile.jpg next to this file.
+  Personal homepage of Yuanheng Zhang. Edit the text directly in this file.
+  Photo: profile.jpg next to this file. CV: cv.pdf next to this file.
+  Paper figures: images/<name>.png. Lines marked TODO need your input.
 -->
-<div class="page">
-
-  <header class="row hero">
-    <div>
-      <img class="portrait" src="profile.jpg" alt="Portrait of Yuanheng Zhang" width="320" height="320" onerror="this.remove()">
-    </div>
-    <div class="intro">
-      <h1>Yuanheng Zhang</h1>
-      <p class="role">Ph.D. student in Statistics<br>University of California, Riverside</p>
-      <nav class="links" aria-label="Contact and profiles">
-        <a href="mailto:yzhan1242@ucr.edu">Email</a>
-        <a href="https://scholar.google.com/citations?user=OYhsy7MAAAAJ">Google Scholar</a>
-        <a href="https://github.com/Evanzhang100302">GitHub</a>
-        <!-- TODO: uncomment and fill in when ready
-        <a href="https://www.linkedin.com/in/YOUR_HANDLE">LinkedIn</a>
-        -->
-        <a href="cv.pdf">CV</a><!-- TODO: upload cv.pdf next to this file -->
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-nav container">
+      <a class="brand" href="./">Yuanheng Zhang</a>
+      <nav aria-label="Main navigation">
+        <a href="./" aria-current="page">Home</a>
+        <a href="#publications">Publications</a>
+        <a href="cv.pdf">CV</a>
       </nav>
     </div>
   </header>
 
-  <main>
-    <section class="row" aria-labelledby="about">
-      <h2 id="about">About</h2>
-      <div class="prose">
-        <p>I&rsquo;m a Ph.D. student in Statistics at the University of California, Riverside, advised by <a href="https://sites.google.com/view/ygchen">Prof. Yuzhou Chen</a>. I study generative models for spatio-temporal event data: diffusion-based point processes that draw on satellite imagery and on topological structure from discrete Morse theory, and distillation methods that make these models fast enough to use in practice. Most of my applications are in AI for Earth and public safety, especially wildfire and smoke forecasting from multi-source satellite observations.</p>
-        <p>Before UCR, I earned a Master of Applied Statistics at The Ohio State University and a B.Eng. in Microelectronic Science and Engineering at Xi&rsquo;an Jiaotong University.</p>
+  <div class="site-layout container">
+    <aside class="profile-sidebar" aria-label="About Yuanheng Zhang">
+      <img class="portrait" src="profile.jpg" alt="Yuanheng Zhang" width="206" height="219" onerror="this.parentNode.classList.add('no-photo');this.remove()">
+      <div class="profile-details">
+        <div class="heading">
+          <h1 class="profile-name">Yuanheng Zhang</h1>
+          <p class="affiliation">Ph.D. Student in Statistics</p>
+          <p class="university">UC Riverside</p>
+        </div>
+        <nav class="links" aria-label="Professional profiles">
+          <a href="mailto:yzhan1242@ucr.edu" class="email-link"><svg class="profile-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>yzhan1242@ucr.edu</span></a>
+          <a href="https://scholar.google.com/citations?user=OYhsy7MAAAAJ"><svg class="profile-icon profile-icon--scholar" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5-10-5Z"/><path d="M6 11v6c4 3 8 3 12 0v-6M22 9v7"/></svg><span>Google Scholar</span></a>
+          <a href="https://github.com/Evanzhang100302"><svg class="profile-icon profile-icon--github" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.08c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.73 2.64 1.23 3.28.94.1-.73.39-1.23.71-1.51-2.5-.28-5.12-1.25-5.12-5.57 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.07-1.15 3.07-1.15.61 1.55.23 2.7.11 2.98.73.79 1.16 1.79 1.16 3.02 0 4.33-2.63 5.28-5.14 5.56.41.35.77 1.03.77 2.08v3.09c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8Z"/></svg><span>GitHub</span></a>
+          <a href="cv.pdf"><svg class="profile-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><span>CV</span></a>
+          <!-- TODO: uncomment when ready
+          <a href="https://www.linkedin.com/in/YOUR_HANDLE"><svg class="profile-icon profile-icon--linkedin" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 10v7M11 17v-7m0 3a3 3 0 0 1 6 0v4"/><circle cx="7" cy="7" r=".8" fill="currentColor" stroke="none"/></svg><span>LinkedIn</span></a>
+          -->
+        </nav>
       </div>
-    </section>
+    </aside>
 
-    <section class="row" aria-labelledby="news">
-      <h2 id="news">News</h2>
-      <ul class="keyed">
-        <li><span class="key">Dec 2026</span><p>One paper accepted: MorseDistill at ICLR 2027.</p></li>
-        <li><span class="key"></span><p>Presenting MCM-DM at NeurIPS 2026.</p></li>
-        <li><span class="key">Nov 2026</span><p>Presenting UMS at ACM SIGSPATIAL 2026, as a poster and a lightning talk.</p></li>
-        <li><span class="key">Sep 2026</span><p>Two papers accepted: MCM-DM at NeurIPS 2026 and UMS at ACM SIGSPATIAL 2026.</p></li>
-        <li><span class="key"></span><p>Started my Ph.D. in Statistics at UC Riverside.</p></li>
-      </ul>
-    </section>
+    <div class="main-column">
+      <main id="main">
+        <header class="intro" aria-labelledby="about-heading">
+          <h2 id="about-heading">About me</h2>
+          <p class="bio">Hi, I&rsquo;m <strong>Yuanheng</strong>. I am a Ph.D. student in Statistics at the <a href="https://www.ucr.edu/">University of California, Riverside</a>, advised by <a href="https://sites.google.com/view/ygchen">Prof. Yuzhou Chen</a>. Previously, I received my M.A.S. in Applied Statistics from <a href="https://www.osu.edu/">The Ohio State University</a> and my B.Eng. in Microelectronic Science and Engineering from <a href="http://en.xjtu.edu.cn/">Xi&rsquo;an Jiaotong University</a>.</p>
+          <h2 class="research-heading">Research interests</h2>
+          <p class="bio">My research focuses on generative models for spatio-temporal event data. I develop diffusion-based point processes that draw on satellite imagery and on topological structure from discrete Morse theory, and distillation methods that make these models fast enough to use in practice. Most of my applications are in AI for Earth and public safety, especially wildfire and smoke forecasting from multi-source satellite observations.</p>
+          <p class="bio">Please get in touch if you would like to discuss research or potential collaborations!</p>
+        </header>
 
-    <section class="row" aria-labelledby="publications">
-      <h2 id="publications">Publications</h2>
-      <ol class="pubs">
-        <li class="pub">
-          <div class="thumb"><span>ICLR 2027</span><img src="images/morsedistill.png" alt="" loading="lazy" onerror="this.remove()"></div>
-          <div>
-            <p class="pub-title">MorseDistill: Spatio-Temporal Morse-Guided Distillation for Efficient Wildfire Forecasting</p>
-            <p class="pub-authors"><b>Yuanheng Zhang</b>, Jennifer Rozenblit, Chenguang Yang, Yulia R. Gel, Yuzhou Chen</p>
-            <p class="pub-venue">ICLR 2027</p>
-            <p class="pub-note">A Morse-guided knowledge distillation framework that compresses a Transformer-based diffusion teacher into a lightweight MLP student, using critical events from discrete Morse functions to focus supervision on the most essential spatial and temporal structure. Across 10 wildfire benchmarks it improves accuracy by up to 40.6% while cutting computational cost by up to 96.2%.</p>
-            <!-- TODO: replace # with real links, then remove these comment markers
-            <p class="pub-links"><a href="#">[Paper]</a><a href="#">[Code]</a></p>
-            -->
+        <section id="news" aria-labelledby="news-title">
+          <div class="section-heading"><h2 id="news-title">News</h2></div>
+          <ul class="news-list">
+            <li><time datetime="2026-12">Dec 2026</time><span>One paper accepted: MorseDistill at ICLR 2027.</span></li>
+            <li><time datetime="2026-12">Dec 2026</time><span>Presenting MCM-DM at NeurIPS 2026.</span></li>
+            <li><time datetime="2026-11">Nov 2026</time><span>Presenting UMS at ACM SIGSPATIAL 2026, as a poster and a lightning talk.</span></li>
+            <li><time datetime="2026-09">Sep 2026</time><span>Two papers accepted: MCM-DM at NeurIPS 2026 and UMS at ACM SIGSPATIAL 2026.</span></li>
+            <li><time datetime="2026-09">Sep 2026</time><span>Started my Ph.D. in Statistics at UC Riverside.</span></li>
+          </ul>
+        </section>
+
+        <section id="publications" aria-labelledby="publications-title">
+          <div class="section-heading">
+            <h2 id="publications-title">Publications</h2>
+            <a href="https://scholar.google.com/citations?user=OYhsy7MAAAAJ">Google Scholar</a>
           </div>
-        </li>
-        <li class="pub">
-          <div class="thumb"><span>NeurIPS 2026</span><img src="images/mcm-dm.png" alt="" loading="lazy" onerror="this.remove()"></div>
-          <div>
-            <p class="pub-title">MCM-DM: Towards Better Spatio-Temporal Event Representation Learning via Discrete Morse Theory</p>
-            <p class="pub-authors"><b>Yuanheng Zhang</b>, Chenguang Yang, Jaidev Goel, Jennifer Rozenblit, Yulia R. Gel, Yuzhou Chen</p>
-            <p class="pub-venue">NeurIPS 2026 (Poster)</p>
-            <p class="pub-note">A cross-modality diffusion framework for spatio-temporal point processes. It encodes satellite imagery with a vision&ndash;language model and uses discrete Morse theory to align event representations with the topology of the data, evaluated on eight real-world datasets.</p>
-            <!-- TODO: replace # with real links, then remove these comment markers
-            <p class="pub-links"><a href="#">[Paper]</a><a href="#">[Code]</a><a href="#">[Poster]</a></p>
-            -->
+
+          <article class="publication" id="morsedistill">
+            <a class="thumbnail" href="images/morsedistill.png" aria-label="Enlarge figure: MorseDistill"><img src="images/morsedistill.png" alt="MorseDistill framework overview" loading="lazy"></a>
+            <div class="work-copy">
+              <h3>MorseDistill: Spatio-Temporal Morse-Guided Distillation for Efficient Wildfire Forecasting</h3>
+              <p class="authors"><strong>Yuanheng Zhang</strong>, Jennifer Rozenblit, Chenguang Yang, Yulia R. Gel, Yuzhou Chen</p>
+              <p class="meta"><em>ICLR 2027</em></p>
+              <p class="summary">Distills a Transformer-based diffusion teacher into a lightweight MLP student, using critical events from discrete Morse functions to focus supervision on the most essential spatio-temporal structure. Reduces prediction error by up to 40.6% across 10 wildfire benchmarks.</p>
+              <!-- TODO: add links when public
+              <div class="pub-links"><a href="#">[Paper]</a><a href="#">[Code]</a></div>
+              -->
+            </div>
+          </article>
+
+          <article class="publication" id="mcm-dm">
+            <a class="thumbnail" href="images/mcm-dm.png" aria-label="Enlarge figure: MCM-DM"><img src="images/mcm-dm.png" alt="Example VLM prompt with a map of wildfire events" loading="lazy"></a>
+            <div class="work-copy">
+              <h3>MCM-DM: Towards Better Spatio-Temporal Event Representation Learning via Discrete Morse Theory</h3>
+              <p class="authors"><strong>Yuanheng Zhang*</strong>, Jennifer Rozenblit*, Chenguang Yang, Jaidev Goel, Yulia R. Gel, Yuzhou Chen</p>
+              <p class="meta"><em>NeurIPS 2026</em></p>
+              <p class="summary">A cross-modality diffusion framework for spatio-temporal point processes that encodes satellite imagery with a vision&ndash;language model and uses discrete Morse theory to align event representations with the topology of the data, evaluated on 8 real-world datasets.</p>
+              <!-- TODO: add links when public
+              <div class="pub-links"><a href="#">[Paper]</a><a href="#">[Code]</a><a href="#">[Poster]</a></div>
+              -->
+            </div>
+          </article>
+
+          <article class="publication" id="ums">
+            <div class="thumbnail"></div>
+            <div class="work-copy">
+              <h3><a href="https://doi.org/10.1145/3841645.3843361">Uncertainty-aware Multi-modality Spatio-temporal Wildfire and Smoke Prediction</a></h3>
+              <p class="authors"><strong>Yuanheng Zhang</strong>, Chenguang Yang, Nicholas LaHaye, Huikyo Lee, Yulia R. Gel, Yuzhou Chen</p>
+              <p class="meta"><em>ACM SIGSPATIAL 2026</em></p>
+              <p class="summary">UMS forecasts wildfire and smoke events from multi-source satellite imagery, using an uncertainty-guided mixture of experts and mutual graph alignment for confidence-aware multimodal fusion.</p>
+              <div class="pub-links"><a href="https://doi.org/10.1145/3841645.3843361">[Paper]</a><a href="https://github.com/Evanzhang100302/UMS">[Code]</a></div>
+            </div>
+          </article>
+
+          <article class="publication" id="dowker-dmd">
+            <a class="thumbnail" href="images/dowker-dmd.png" aria-label="Enlarge figure: Dowker-DMD"><img src="images/dowker-dmd.png" alt="Dowker-DMD framework" loading="lazy"></a>
+            <div class="work-copy">
+              <h3>Dowker-DMD: Topology-Guided Distribution Matching for Spatio-Temporal Event Forecasting</h3>
+              <p class="authors"><strong>Yuanheng Zhang</strong>, Yuxin Liu, Xuhui Fan, Jennifer Rozenblit, Bin Li, Hang Qiu, Yunfei Hou, Yulia R. Gel, Yuzhou Chen</p>
+              <p class="meta"><em>Under review</em></p>
+            </div>
+          </article>
+
+          <article class="publication" id="shiftdistill">
+            <div class="thumbnail"></div>
+            <div class="work-copy">
+              <h3>ShiftDistill: Displacement-Guided Knowledge Transfer for Credit Card Fraud Prediction</h3>
+              <p class="authors">Yuxin Liu, <strong>Yuanheng Zhang</strong>, Yulia R. Gel, Yuzhou Chen</p>
+              <p class="meta"><em>Under review</em></p>
+            </div>
+          </article>
+          <p class="summary" style="margin-bottom:14px">* Equal contribution</p>
+        </section>
+
+        <section id="education" aria-labelledby="education-title">
+          <div class="section-heading"><h2 id="education-title">Education</h2></div>
+          <ul class="jobs">
+            <li><div><h3>UC Riverside</h3><span>2026&ndash;present</span></div><div><p>Ph.D. in Statistics. Advisor: Prof. Yuzhou Chen</p></div></li>
+            <li><div><h3>The Ohio State University</h3><span>2024&ndash;2026</span></div><div><p>Master of Applied Statistics</p></div></li>
+            <li><div><h3>Xi&rsquo;an Jiaotong University</h3><span>2020&ndash;2024</span></div><div><p>B.Eng. in Microelectronic Science and Engineering</p></div></li>
+          </ul>
+        </section>
+
+        <section id="teaching" aria-labelledby="teaching-title">
+          <div class="section-heading"><h2 id="teaching-title">Teaching</h2></div>
+          <ul class="jobs">
+            <li><div><h3>Graduate Teaching Associate</h3><span>The Ohio State University &middot; 2024&ndash;2026</span></div><div><p>STAT 1430 Statistics for Business Sciences; STAT 3450 Basic Statistics for Engineers</p></div></li>
+          </ul>
+        </section>
+
+        <section id="honors" aria-labelledby="honors-title">
+          <div class="section-heading"><h2 id="honors-title">Honors and service</h2></div>
+          <div class="awards">
+            <p><time>2026</time>NeurIPS 2026 Financial Assistance Award</p>
+            <p><time>2026</time>UC Riverside Travel Award</p>
+            <p><time>Reviewer</time>ICHI 2027</p>
           </div>
-        </li>
-        <li class="pub">
-          <div class="thumb"><span>SIGSPATIAL 2026</span><img src="images/ums.png" alt="" loading="lazy" onerror="this.remove()"></div>
-          <div>
-            <p class="pub-title">Uncertainty-aware Multi-modality Spatio-temporal Wildfire and Smoke Prediction</p>
-            <p class="pub-authors"><b>Yuanheng Zhang</b>, Chenguang Yang, Nicholas LaHaye, Huikyo Lee, Yulia R. Gel, Yuzhou Chen</p>
-            <p class="pub-venue">ACM SIGSPATIAL 2026 (Poster)</p>
-            <p class="pub-note">UMS predicts wildfire and smoke from multi-source satellite and airborne imagery (GOES-17/18, GK2A, MASTER, eMAS), pairing mutual k-NN graphs with a mixture-of-experts design for uncertainty estimates.</p>
-            <p class="pub-links"><a href="https://doi.org/10.1145/3841645.3843361">[Paper]</a><a href="https://github.com/Evanzhang100302/UMS">[Code]</a></p>
-          </div>
-        </li>
-        <li class="pub">
-          <div class="thumb"><span>Under review</span><img src="images/dowker-dmd.png" alt="" loading="lazy" onerror="this.remove()"></div>
-          <div>
-            <p class="pub-title">Dowker-DMD: Topology-Guided Distribution Matching for Spatio-Temporal Event Forecasting</p>
-            <p class="pub-authors"><b>Yuanheng Zhang</b>, Yuxin Liu, Xuhui Fan, Jennifer Rozenblit, Bin Li, Hang Qiu, Yunfei Hou, Yulia R. Gel, Yuzhou Chen</p>
-            <p class="pub-venue">Under review</p>
-          </div>
-        </li>
-        <li class="pub">
-          <div class="thumb"><span>Under review</span><img src="images/shiftdistill.png" alt="" loading="lazy" onerror="this.remove()"></div>
-          <div>
-            <p class="pub-title">ShiftDistill: Displacement-Guided Knowledge Transfer for Credit Card Fraud Prediction</p>
-            <p class="pub-authors">Yuxin Liu, <b>Yuanheng Zhang</b>, Yulia R. Gel, Yuzhou Chen</p>
-            <p class="pub-venue">Under review</p>
-          </div>
-        </li>
-      </ol>
-    </section>
-
-    <section class="row" aria-labelledby="education">
-      <h2 id="education">Education</h2>
-      <ul class="keyed">
-        <li><span class="key">2026&ndash;present</span><div><p><b>Ph.D. in Statistics</b>, University of California, Riverside</p><p class="sub">Advisor: Yuzhou Chen</p></div></li>
-        <li><span class="key">2024&ndash;2026</span><p><b>Master of Applied Statistics</b>, The Ohio State University</p></li>
-        <li><span class="key">2020&ndash;2024</span><p><b>B.Eng. in Microelectronic Science and Engineering</b>, Xi&rsquo;an Jiaotong University</p></li>
-      </ul>
-    </section>
-
-    <section class="row" aria-labelledby="teaching">
-      <h2 id="teaching">Teaching</h2>
-      <ul class="keyed">
-        <li><span class="key">2024&ndash;2026</span><div><p><b>Graduate Teaching Associate</b>, Department of Statistics, The Ohio State University</p><p class="sub">STAT 1430 Statistics for Business Sciences; STAT 3450 Basic Statistics for Engineers</p></div></li>
-      </ul>
-    </section>
-
-    <section class="row" aria-labelledby="honors">
-      <h2 id="honors">Honors</h2>
-      <ul class="keyed">
-        <li><span class="key">2026</span><p>NeurIPS 2026 Financial Assistance Award</p></li>
-        <li><span class="key"></span><p>UC Riverside Travel Award</p></li>
-      </ul>
-    </section>
-
-    <section class="row" aria-labelledby="service">
-      <h2 id="service">Service</h2>
-      <ul class="keyed">
-        <li><span class="key">Reviewer</span><p>ICHI 2027</p></li>
-      </ul>
-    </section>
-  </main>
-
-  <footer class="row">
-    <div></div>
-    <p>Last updated December 2026</p>
-  </footer>
-
-</div>
+        </section>
+      </main>
+      <footer class="foot">Last updated December 2026</footer>
+    </div>
+  </div>
 </body>
 </html>
